@@ -42,6 +42,7 @@ function TermPage() {
   return (
     <article className="mx-auto max-w-3xl py-8">
       <p className="text-sm text-muted-foreground">
+        <Link to="/$lang/learn" params={{ lang }} className="hover:underline">{ui.learn[lang]}</Link> ·{' '}
         <Link to="/$lang/glossary" params={{ lang }} className="hover:underline">{ui.glossary[lang]}</Link> · {t.kind === 'organ' ? ui.organ[lang] : ui.symptom[lang]}
       </p>
       <h1 className="mt-2 text-4xl font-bold">
@@ -79,7 +80,7 @@ function TermPage() {
           <h2 className="mb-3 text-2xl font-bold">{ui.guides[lang]}</h2>
           <ul className="list-disc space-y-1 pl-6">
             {guides.map((g) => (
-              <li key={g.slug}><Link to="/$lang/guides/$slug" params={{ lang, slug: g.slug }} className="text-primary underline">{g.title[lang]}</Link></li>
+              <li key={g.slug}><Link to="/$lang/learn/$slug" params={{ lang, slug: g.slug }} className="text-primary underline">{g.title[lang]}</Link></li>
             ))}
           </ul>
         </section>

@@ -10,9 +10,9 @@ export const Route = createFileRoute('/sitemap.xml')({
     handlers: {
       GET: () => {
         const rests = [
-          '', '/teas', '/guides', '/glossary', '/clock', '/seasons', '/about',
+          '', '/learn', '/teas', '/quiz', '/glossary', '/clock', '/seasons', '/about',
           ...HERBS.map((h) => `/teas/${h.slug}`),
-          ...GUIDES.filter((g) => g.reviewedBy).map((g) => `/guides/${g.slug}`),
+          ...GUIDES.filter((g) => g.reviewedBy).map((g) => `/learn/${g.slug}`),
           ...TERMS.map((t) => `/glossary/${t.key}`),
         ]
         const urls = rests.flatMap((r) =>

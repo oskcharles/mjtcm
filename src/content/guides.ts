@@ -5,8 +5,24 @@ import type { Bi } from '@/lib/i18n'
  * [[term-key]] for glossary terms (rendered with brackets, element badge and popup).
  * reviewedBy stays null until a registered TCM practitioner signs it off.
  */
+export type SeriesKey = 'foundations' | 'elements' | 'causes' | 'diagnosis' | 'practice'
+
+/** Learn is organised into five series, read in this order. */
+export const SERIES: { key: SeriesKey; name: Bi; blurb: Bi }[] = [
+  { key: 'foundations', name: { en: 'Foundations', zh: '基础入门' }, blurb: { en: 'Yin and yang, qi, and how TCM sees the body.', zh: '阴阳、气，以及中医如何看待身体。' } },
+  { key: 'elements', name: { en: 'Five elements & organs', zh: '五行与脏腑' }, blurb: { en: 'Wood, Fire, Earth, Metal, Water and the organs they govern.', zh: '木、火、土、金、水，以及各自对应的脏腑。' } },
+  { key: 'causes', name: { en: 'Why we get sick', zh: '病从何来' }, blurb: { en: 'Weather, food, emotions and lifestyle: what tips the balance.', zh: '气候、饮食、情绪与作息：是什么打破了平衡。' } },
+  { key: 'diagnosis', name: { en: 'Diagnosis', zh: '中医诊断' }, blurb: { en: 'Looking, listening, asking and feeling the pulse.', zh: '望、闻、问、切。' } },
+  { key: 'practice', name: { en: 'Daily practice', zh: '日常养生' }, blurb: { en: 'Small habits, teas and foods for every day.', zh: '每天的小习惯、茶饮和食物。' } },
+]
+
 export type Guide = {
   slug: string
+  series: SeriesKey
+  order: number
+  /** One tea (herb slug) and one related glossary topic, shown as next steps at the end. */
+  tea: string
+  related: string
   title: Bi
   summary: Bi
   date: string
@@ -18,7 +34,93 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'what-is-tcm',
+    series: 'foundations',
+    order: 1,
+    tea: 'red-date',
+    related: 'qi-deficiency',
+    date: '2026-11-30',
+    reviewedBy: null,
+    terms: [],
+    title: { en: 'Start here: TCM in five minutes', zh: '从这里开始：五分钟认识中医' },
+    summary: { en: 'Yin and yang, qi, and why TCM is about daily balance.', zh: '阴阳、气，以及为什么中医重在日常平衡。' },
+    body: {
+      en: `Traditional Chinese Medicine (TCM) sees health as balance. When yin (cool, calm, nourishing) and yang (warm, active, moving) are in balance and qi (vital energy) flows freely, the body looks after itself.
+
+## Three ideas to remember
+
+- **Balance, not fighting.** TCM asks what has tipped out of balance, not only what the symptom is.
+- **Patterns, not single symptoms.** Two people who are both tired may need different care. One may have [[qi-deficiency]]; another may be held back by [[dampness]].
+- **Daily habits matter most.** Sleep, food, warmth and calm do more than any single herb.
+
+## Before and alongside medicine
+
+TCM works best before problems start, and alongside modern medicine when they do. It never replaces your doctor. If you are unwell, on medication or pregnant, check with a doctor or registered TCM practitioner first.`,
+      zh: `中医认为健康就是平衡。阴（凉、静、滋养）与阳（温、动、推动）平衡，气（生命能量）运行通畅，身体就能自我调养。
+
+## 记住三个观念
+
+- **重平衡，不对抗。**中医先问哪里失衡，而不只是看症状。
+- **辨证，不只看单一症状。**同样是疲倦，有人是[[qi-deficiency]]，有人是被[[dampness]]所困，调理方法不同。
+- **日常习惯最重要。**睡眠、饮食、保暖和平和的心态，比任何一味药材都更重要。
+
+## 治未病，与西医并行
+
+中医最擅长"治未病"，在问题出现前调养；出现问题时与现代医学并行，绝不代替医生。身体不适、正在服药或怀孕时，请先咨询医生或注册中医师。`,
+    },
+    action: { en: 'Today: go to bed 30 minutes earlier than usual.', zh: '今天就做：比平时早睡30分钟。' },
+  },
+  {
+    slug: 'five-elements-daily',
+    series: 'elements',
+    order: 1,
+    tea: 'goji',
+    related: 'liver',
+    date: '2026-11-30',
+    reviewedBy: null,
+    terms: ['liver', 'heart', 'spleen', 'lungs', 'kidneys'],
+    title: { en: 'The five elements in everyday life', zh: '生活中的五行' },
+    summary: { en: 'How Wood, Fire, Earth, Metal and Water map to your organs and the seasons.', zh: '木、火、土、金、水如何对应脏腑与四季。' },
+    body: {
+      en: `TCM groups the body and nature into five elements. Each element has a main organ, a season and a colour of food that supports it.
+
+- Wood: the [[liver]], spring, green foods
+- Fire: the [[heart]], summer, red foods
+- Earth: the [[spleen]], late summer, yellow foods
+- Metal: the [[lungs]], autumn, white foods
+- Water: the [[kidneys]], winter, black foods
+
+## How they work together
+
+Each element feeds the next: Wood feeds Fire, Fire makes Earth, Earth bears Metal, Metal carries Water, Water nourishes Wood. Each also keeps another in check. When one is too strong or too weak, its neighbours feel it.
+
+## Use it today
+
+Eat with the season. In winter, add black sesame or black beans for the [[kidneys]]. In spring, more greens for the [[liver]].`,
+      zh: `中医把人体和自然归纳为五行，每一行都有对应的主要脏腑、季节和养护食物的颜色。
+
+- 木：[[liver]]，春季，绿色食物
+- 火：[[heart]]，夏季，红色食物
+- 土：[[spleen]]，长夏，黄色食物
+- 金：[[lungs]]，秋季，白色食物
+- 水：[[kidneys]]，冬季，黑色食物
+
+## 五行如何相互作用
+
+五行相生：木生火，火生土，土生金，金生水，水生木。五行也相克，彼此制约。某一行太强或太弱，相邻的脏腑都会受影响。
+
+## 今天就用上
+
+顺应季节饮食。冬天多吃黑芝麻、黑豆养[[kidneys]]；春天多吃绿叶菜养[[liver]]。`,
+    },
+    action: { en: "Today: add one food in this season's colour to a meal.", zh: '今天就做：在一餐中加入一种当季颜色的食物。' },
+  },
+  {
     slug: 'clear-dampness-daily',
+    series: 'causes',
+    order: 1,
+    tea: 'coix-seed',
+    related: 'spleen',
     date: '2026-11-30',
     reviewedBy: null,
     terms: ['dampness', 'spleen'],
@@ -60,6 +162,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'screen-eyes-liver',
+    series: 'elements',
+    order: 2,
+    tea: 'goji',
+    related: 'liver',
     date: '2026-11-28',
     reviewedBy: null,
     terms: ['dry-eyes', 'liver'],
@@ -93,6 +199,10 @@ Steep a small handful of goji berries and 5 chrysanthemum flowers in hot water f
   },
   {
     slug: 'warm-hands-feet',
+    series: 'practice',
+    order: 1,
+    tea: 'ginger',
+    related: 'kidneys',
     date: '2026-11-25',
     reviewedBy: null,
     terms: ['cold-limbs', 'kidneys'],
@@ -119,3 +229,20 @@ Steep a small handful of goji berries and 5 chrysanthemum flowers in hot water f
 ]
 
 export const GUIDE_MAP = Object.fromEntries(GUIDES.map((g) => [g.slug, g]))
+
+export const inSeries = (k: SeriesKey) => GUIDES.filter((g) => g.series === k).sort((a, b) => a.order - b.order)
+
+/** Next article: next in the same series, else the first article of the next series that has one. */
+export function nextGuide(g: Guide): Guide | undefined {
+  const same = inSeries(g.series)
+  const i = same.findIndex((x) => x.slug === g.slug)
+  if (i < same.length - 1) return same[i + 1]
+  const si = SERIES.findIndex((s) => s.key === g.series)
+  for (const s of SERIES.slice(si + 1)) {
+    const first = inSeries(s.key)[0]
+    if (first) return first
+  }
+  return undefined
+}
+
+export const START_HERE = 'what-is-tcm'

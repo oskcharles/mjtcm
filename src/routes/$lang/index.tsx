@@ -57,19 +57,27 @@ function Today() {
         <Card className="bg-secondary">
           <CardHeader>
             <CardDescription>{lang === 'en' ? 'Solar term' : '节气'}</CardDescription>
-            <CardTitle className="font-serif text-2xl text-primary">{term.name[lang]}</CardTitle>
+            <CardTitle className="font-serif text-2xl">
+              <Link to="/$lang/seasons" params={{ lang }} className="text-primary hover:underline">{term.name[lang]}</Link>
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
             <p>{term.tip[lang]}</p>
             <p>{lang === 'en' ? 'Focus: ' : '重点养护：'}<Term k={term.organ} lang={lang} /></p>
+            <p><Link to="/$lang/seasons" params={{ lang }} className="text-primary underline">{lang === 'en' ? 'All 24 solar terms →' : '全部二十四节气 →'}</Link></p>
           </CardContent>
         </Card>
         <Card className="bg-secondary">
           <CardHeader>
-            <CardDescription>{ui.clock[lang]} · {period.branch} {fmtRange(period)}</CardDescription>
+            <CardDescription>
+              <Link to="/$lang/clock" params={{ lang }} className="hover:underline">{ui.clock[lang]} · {period.branch} {fmtRange(period)} →</Link>
+            </CardDescription>
             <CardTitle className="font-serif text-2xl"><Term k={period.organ} lang={lang} /></CardTitle>
           </CardHeader>
-          <CardContent className="text-sm">{period.tip[lang]}</CardContent>
+          <CardContent className="space-y-2 text-sm">
+            <p>{period.tip[lang]}</p>
+            <p><Link to="/$lang/clock" params={{ lang }} className="text-primary underline">{lang === 'en' ? 'Full organ clock →' : '完整子午流注 →'}</Link></p>
+          </CardContent>
         </Card>
         <Card className="bg-secondary">
           <CardHeader>
@@ -94,11 +102,19 @@ function Today() {
         </Card>
       </section>
 
+      <Link to="/$lang/quiz" params={{ lang }} className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-primary px-5 py-4 text-primary-foreground hover:opacity-95">
+        <span>
+          <span className="block font-serif text-xl font-bold">{lang === 'en' ? 'What is your body type?' : '您是什么体质？'}</span>
+          <span className="text-sm opacity-90">{lang === 'en' ? '16 questions, two minutes. Get teas that suit you.' : '16道题，两分钟，找到适合您的茶饮。'}</span>
+        </span>
+        <span className="rounded-md bg-primary-foreground px-4 py-2 text-sm font-medium text-primary">{ui.quiz[lang]} →</span>
+      </Link>
+
       <section className="mt-12">
-        <h2 className="mb-4 text-2xl font-bold">{lang === 'en' ? 'Latest guides' : '最新指南'}</h2>
+        <h2 className="mb-4 text-2xl font-bold">{lang === 'en' ? 'Latest articles' : '最新文章'}</h2>
         <div className="grid gap-4 md:grid-cols-3">
-          {GUIDES.map((g) => (
-            <Link key={g.slug} to="/$lang/guides/$slug" params={{ lang, slug: g.slug }} className="group">
+          {[...GUIDES].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((g) => (
+            <Link key={g.slug} to="/$lang/learn/$slug" params={{ lang, slug: g.slug }} className="group">
               <Card className="h-full transition-colors group-hover:border-primary">
                 <CardHeader>
                   <CardTitle className="font-serif text-lg group-hover:text-primary">{g.title[lang]}</CardTitle>

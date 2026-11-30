@@ -35,12 +35,13 @@ currently `https://mjtcm.ocharles.workers.dev`, so canonical, hreflang and sitem
 ```
 src/content/     glossary, herbs (with "how to take it" cards), guides, organ clock, solar terms
 src/components/  Term (hover popup), ElementBadge, RichText, PrepCard, header/footer, ui/ (shadcn)
-src/routes/      /$lang/{index,teas,guides,glossary,clock,seasons,about}, sitemap.xml, robots.txt
+src/routes/      /$lang/{index,learn,teas,quiz,search,glossary,clock,seasons,about}, sitemap.xml, robots.txt
 ```
 
 ## Roadmap
 
 - Phase 1 (now): bilingual content site, glossary popups, Today page, SEO.
+- Navigation: Today, Learn (five series), Teas & Food (filters), Body-type quiz, Search. Phones get a bottom tab bar.
 - Next in phase 1: editor + Word (.docx) upload for admins, stored in Cloudflare D1.
 - Phase 2: member sign-up (email + WhatsApp/SMS code), review queue, translation workflow, social agents.
-- Phase 3: body-type quiz, personalised Today, daily tip by email/WhatsApp, Traditional Chinese.
+- Phase 3: personalised Today, daily tip by email/WhatsApp, Traditional Chinese.

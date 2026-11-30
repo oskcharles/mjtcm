@@ -4,12 +4,11 @@ import type { Lang } from '@/lib/i18n'
 
 /** Inline text with [[term-key]] tokens. */
 export function Inline({ text, lang }: { text: string; lang: Lang }) {
-  const parts = text.split(/\[\[([a-z-]+)\]\]/g)
-  return (
-    <>
-      {parts.map((p, i) => (i % 2 ? <Term key={i} k={p} lang={lang} /> : <Fragment key={i}>{p}</Fragment>))}
-    </>
-  )
+  // **bold** first, then [[term]] tokens inside each piece
+  const bold = text.split(/\*\*(.+?)\*\*/g)
+  const terms = (t: string, base: string) =>
+    t.split(/\[\[([a-z-]+)\]\]/g).map((p, i) => (i % 2 ? <Term key={base + i} k={p} lang={lang} /> : <Fragment key={base + i}>{p}</Fragment>))
+  return <>{bold.map((b, i) => (i % 2 ? <strong key={i}>{terms(b, `b${i}-`)}</strong> : <Fragment key={i}>{terms(b, `t${i}-`)}</Fragment>))}</>
 }
 
 /** Block text: paragraphs, "## " headings, "- " lists. */

@@ -16,11 +16,13 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LangIndexRouteImport } from './routes/$lang/index'
 import { Route as LangAboutRouteImport } from './routes/$lang/about'
 import { Route as LangClockRouteImport } from './routes/$lang/clock'
+import { Route as LangQuizRouteImport } from './routes/$lang/quiz'
+import { Route as LangSearchRouteImport } from './routes/$lang/search'
 import { Route as LangSeasonsRouteImport } from './routes/$lang/seasons'
 import { Route as LangGlossaryIndexRouteImport } from './routes/$lang/glossary/index'
 import { Route as LangGlossaryKeyRouteImport } from './routes/$lang/glossary/$key'
-import { Route as LangGuidesIndexRouteImport } from './routes/$lang/guides/index'
-import { Route as LangGuidesSlugRouteImport } from './routes/$lang/guides/$slug'
+import { Route as LangLearnIndexRouteImport } from './routes/$lang/learn/index'
+import { Route as LangLearnSlugRouteImport } from './routes/$lang/learn/$slug'
 import { Route as LangTeasIndexRouteImport } from './routes/$lang/teas/index'
 import { Route as LangTeasSlugRouteImport } from './routes/$lang/teas/$slug'
 
@@ -59,6 +61,16 @@ const LangClockRoute = LangClockRouteImport.update({
   path: '/clock',
   getParentRoute: () => LangRoute,
 } as any)
+const LangQuizRoute = LangQuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangSearchRoute = LangSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangSeasonsRoute = LangSeasonsRouteImport.update({
   id: '/seasons',
   path: '/seasons',
@@ -74,14 +86,14 @@ const LangGlossaryKeyRoute = LangGlossaryKeyRouteImport.update({
   path: '/glossary/$key',
   getParentRoute: () => LangRoute,
 } as any)
-const LangGuidesIndexRoute = LangGuidesIndexRouteImport.update({
-  id: '/guides/',
-  path: '/guides/',
+const LangLearnIndexRoute = LangLearnIndexRouteImport.update({
+  id: '/learn/',
+  path: '/learn/',
   getParentRoute: () => LangRoute,
 } as any)
-const LangGuidesSlugRoute = LangGuidesSlugRouteImport.update({
-  id: '/guides/$slug',
-  path: '/guides/$slug',
+const LangLearnSlugRoute = LangLearnSlugRouteImport.update({
+  id: '/learn/$slug',
+  path: '/learn/$slug',
   getParentRoute: () => LangRoute,
 } as any)
 const LangTeasIndexRoute = LangTeasIndexRouteImport.update({
@@ -102,13 +114,15 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/about': typeof LangAboutRoute
   '/$lang/clock': typeof LangClockRoute
+  '/$lang/quiz': typeof LangQuizRoute
+  '/$lang/search': typeof LangSearchRoute
   '/$lang/seasons': typeof LangSeasonsRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/glossary/$key': typeof LangGlossaryKeyRoute
-  '/$lang/guides/$slug': typeof LangGuidesSlugRoute
+  '/$lang/learn/$slug': typeof LangLearnSlugRoute
   '/$lang/teas/$slug': typeof LangTeasSlugRoute
   '/$lang/glossary/': typeof LangGlossaryIndexRoute
-  '/$lang/guides/': typeof LangGuidesIndexRoute
+  '/$lang/learn/': typeof LangLearnIndexRoute
   '/$lang/teas/': typeof LangTeasIndexRoute
 }
 export interface FileRoutesByTo {
@@ -117,13 +131,15 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/about': typeof LangAboutRoute
   '/$lang/clock': typeof LangClockRoute
+  '/$lang/quiz': typeof LangQuizRoute
+  '/$lang/search': typeof LangSearchRoute
   '/$lang/seasons': typeof LangSeasonsRoute
   '/$lang': typeof LangIndexRoute
   '/$lang/glossary/$key': typeof LangGlossaryKeyRoute
-  '/$lang/guides/$slug': typeof LangGuidesSlugRoute
+  '/$lang/learn/$slug': typeof LangLearnSlugRoute
   '/$lang/teas/$slug': typeof LangTeasSlugRoute
   '/$lang/glossary': typeof LangGlossaryIndexRoute
-  '/$lang/guides': typeof LangGuidesIndexRoute
+  '/$lang/learn': typeof LangLearnIndexRoute
   '/$lang/teas': typeof LangTeasIndexRoute
 }
 export interface FileRoutesById {
@@ -134,13 +150,15 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/about': typeof LangAboutRoute
   '/$lang/clock': typeof LangClockRoute
+  '/$lang/quiz': typeof LangQuizRoute
+  '/$lang/search': typeof LangSearchRoute
   '/$lang/seasons': typeof LangSeasonsRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/glossary/$key': typeof LangGlossaryKeyRoute
-  '/$lang/guides/$slug': typeof LangGuidesSlugRoute
+  '/$lang/learn/$slug': typeof LangLearnSlugRoute
   '/$lang/teas/$slug': typeof LangTeasSlugRoute
   '/$lang/glossary/': typeof LangGlossaryIndexRoute
-  '/$lang/guides/': typeof LangGuidesIndexRoute
+  '/$lang/learn/': typeof LangLearnIndexRoute
   '/$lang/teas/': typeof LangTeasIndexRoute
 }
 export interface FileRouteTypes {
@@ -152,13 +170,15 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/$lang/about'
     | '/$lang/clock'
+    | '/$lang/quiz'
+    | '/$lang/search'
     | '/$lang/seasons'
     | '/$lang/'
     | '/$lang/glossary/$key'
-    | '/$lang/guides/$slug'
+    | '/$lang/learn/$slug'
     | '/$lang/teas/$slug'
     | '/$lang/glossary/'
-    | '/$lang/guides/'
+    | '/$lang/learn/'
     | '/$lang/teas/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -167,13 +187,15 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/$lang/about'
     | '/$lang/clock'
+    | '/$lang/quiz'
+    | '/$lang/search'
     | '/$lang/seasons'
     | '/$lang'
     | '/$lang/glossary/$key'
-    | '/$lang/guides/$slug'
+    | '/$lang/learn/$slug'
     | '/$lang/teas/$slug'
     | '/$lang/glossary'
-    | '/$lang/guides'
+    | '/$lang/learn'
     | '/$lang/teas'
   id:
     | '__root__'
@@ -183,13 +205,15 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/$lang/about'
     | '/$lang/clock'
+    | '/$lang/quiz'
+    | '/$lang/search'
     | '/$lang/seasons'
     | '/$lang/'
     | '/$lang/glossary/$key'
-    | '/$lang/guides/$slug'
+    | '/$lang/learn/$slug'
     | '/$lang/teas/$slug'
     | '/$lang/glossary/'
-    | '/$lang/guides/'
+    | '/$lang/learn/'
     | '/$lang/teas/'
   fileRoutesById: FileRoutesById
 }
@@ -251,6 +275,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangClockRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/quiz': {
+      id: '/$lang/quiz'
+      path: '/quiz'
+      fullPath: '/$lang/quiz'
+      preLoaderRoute: typeof LangQuizRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/search': {
+      id: '/$lang/search'
+      path: '/search'
+      fullPath: '/$lang/search'
+      preLoaderRoute: typeof LangSearchRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/seasons': {
       id: '/$lang/seasons'
       path: '/seasons'
@@ -272,18 +310,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangGlossaryKeyRouteImport
       parentRoute: typeof LangRoute
     }
-    '/$lang/guides/': {
-      id: '/$lang/guides/'
-      path: '/guides'
-      fullPath: '/$lang/guides/'
-      preLoaderRoute: typeof LangGuidesIndexRouteImport
+    '/$lang/learn/': {
+      id: '/$lang/learn/'
+      path: '/learn'
+      fullPath: '/$lang/learn/'
+      preLoaderRoute: typeof LangLearnIndexRouteImport
       parentRoute: typeof LangRoute
     }
-    '/$lang/guides/$slug': {
-      id: '/$lang/guides/$slug'
-      path: '/guides/$slug'
-      fullPath: '/$lang/guides/$slug'
-      preLoaderRoute: typeof LangGuidesSlugRouteImport
+    '/$lang/learn/$slug': {
+      id: '/$lang/learn/$slug'
+      path: '/learn/$slug'
+      fullPath: '/$lang/learn/$slug'
+      preLoaderRoute: typeof LangLearnSlugRouteImport
       parentRoute: typeof LangRoute
     }
     '/$lang/teas/': {
@@ -306,26 +344,30 @@ declare module '@tanstack/react-router' {
 interface LangRouteChildren {
   LangAboutRoute: typeof LangAboutRoute
   LangClockRoute: typeof LangClockRoute
+  LangQuizRoute: typeof LangQuizRoute
+  LangSearchRoute: typeof LangSearchRoute
   LangSeasonsRoute: typeof LangSeasonsRoute
   LangIndexRoute: typeof LangIndexRoute
   LangGlossaryKeyRoute: typeof LangGlossaryKeyRoute
-  LangGuidesSlugRoute: typeof LangGuidesSlugRoute
+  LangLearnSlugRoute: typeof LangLearnSlugRoute
   LangTeasSlugRoute: typeof LangTeasSlugRoute
   LangGlossaryIndexRoute: typeof LangGlossaryIndexRoute
-  LangGuidesIndexRoute: typeof LangGuidesIndexRoute
+  LangLearnIndexRoute: typeof LangLearnIndexRoute
   LangTeasIndexRoute: typeof LangTeasIndexRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
   LangAboutRoute: LangAboutRoute,
   LangClockRoute: LangClockRoute,
+  LangQuizRoute: LangQuizRoute,
+  LangSearchRoute: LangSearchRoute,
   LangSeasonsRoute: LangSeasonsRoute,
   LangIndexRoute: LangIndexRoute,
   LangGlossaryKeyRoute: LangGlossaryKeyRoute,
-  LangGuidesSlugRoute: LangGuidesSlugRoute,
+  LangLearnSlugRoute: LangLearnSlugRoute,
   LangTeasSlugRoute: LangTeasSlugRoute,
   LangGlossaryIndexRoute: LangGlossaryIndexRoute,
-  LangGuidesIndexRoute: LangGuidesIndexRoute,
+  LangLearnIndexRoute: LangLearnIndexRoute,
   LangTeasIndexRoute: LangTeasIndexRoute,
 }
 
