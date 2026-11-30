@@ -18,7 +18,7 @@ Every push to `main` deploys to Cloudflare through **Workers Builds** (Git integ
 Build command: `npm run build` · Deploy command: `npx wrangler deploy`.
 
 Set `VITE_SITE_URL` (Workers Builds → Settings → Build variables) to the live address,
-e.g. `https://tcmdaily.com`, so canonical, hreflang and sitemap links are correct.
+currently `https://mjtcm.ocharles.workers.dev`, so canonical, hreflang and sitemap links are correct.
 
 ## Content rules
 

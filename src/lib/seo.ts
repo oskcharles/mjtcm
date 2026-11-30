@@ -4,7 +4,7 @@ import { htmlLang, type Lang } from './i18n'
  * Public site address, used for canonical and hreflang links.
  * Set VITE_SITE_URL at build time once the domain is chosen.
  */
-export const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://mjtcm.workers.dev').replace(/\/$/, '')
+export const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://mjtcm.ocharles.workers.dev').replace(/\/$/, '')
 
 export const abs = (lang: Lang, rest = '') => `${SITE_URL}/${lang}${rest}`
 
